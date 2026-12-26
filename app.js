@@ -4,7 +4,7 @@
   var C = merge(base, load());
 
   function load(){ try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch(e){ return {}; } }
-  function merge(a,b){ var o={},k; for(k in a) o[k]=a[k]; for(k in b) if(b[k]!==undefined&&b[k]!=='') o[k]=b[k]; return o; }
+  function merge(a,b){ var o={},k; for(k in a) o[k]=a[k]; for(k in b){ if(k==='password') continue; if(b[k]!==undefined&&b[k]!=='') o[k]=b[k]; } return o; }
   function $(s){ return document.querySelector(s); }
   function el(tag,cls,html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n; }
   function toast(msg){ var t=$('#toast'); if(!t){t=el('div','toast');t.id='toast';document.body.appendChild(t);} t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},2400); }
@@ -96,7 +96,8 @@
   $('#lock-form').addEventListener('submit',function(e){
     e.preventDefault();
     var val=($('#pw').value||'').trim();
-    var ok = C.password ? (norm(val)===norm(C.password)) : true;
+    var accepted=(Array.isArray(C.extraPasswords)?C.extraPasswords:[]).concat(C.password?[C.password]:[]).map(norm);
+    var ok = accepted.length ? accepted.indexOf(norm(val))>=0 : true;
     if(ok){
       $('#lock-err').textContent='';
       try{ sessionStorage.setItem('surprise-open','1'); }catch(err){}
