@@ -91,11 +91,12 @@
   }
 
   /* lock */
+  function norm(s){ return String(s).replace(/\s+/g,'').toLowerCase(); }
   var tries=0;
   $('#lock-form').addEventListener('submit',function(e){
     e.preventDefault();
     var val=($('#pw').value||'').trim();
-    var ok = C.password ? (val.toLowerCase()===String(C.password).toLowerCase()) : true;
+    var ok = C.password ? (norm(val)===norm(C.password)) : true;
     if(ok){
       $('#lock-err').textContent='';
       try{ sessionStorage.setItem('surprise-open','1'); }catch(err){}
