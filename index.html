@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f4ebdf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>لك انتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main id="app">
+
+  <!-- 1. كلمة السر -->
+  <section class="scene" id="scene-lock">
+    <div class="lock-wrap">
+      <div class="monogram">M<span>&#9825;</span></div>
+      <h1 class="script">something for you</h1>
+      <p class="sub" id="lock-sub">اكتبي الكلمة اللي بينّا</p>
+      <form id="lock-form" autocomplete="off">
+        <input id="pw" type="password" inputmode="text" placeholder="••••••" aria-label="password">
+        <button type="submit" class="btn">افتحي</button>
+      </form>
+      <p class="hint" id="lock-hint"></p>
+      <p class="err" id="lock-err"></p>
+    </div>
+  </section>
+
+  <!-- 2. الظرف -->
+  <section class="scene" id="scene-envelope">
+    <p class="above script">a letter for you</p>
+    <button class="env" id="env" aria-label="Open it">
+      <span class="env-back"></span>
+      <span class="env-letter"></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">&#9825;</span>
+    </button>
+    <p class="tap" id="env-hint">Open it</p>
+  </section>
+
+  <!-- 3. الرسالة -->
+  <section class="scene" id="scene-letter">
+    <article class="paper">
+      <p class="to" id="letter-to"></p>
+      <div class="body" id="letter-body"></div>
+      <p class="sign" id="letter-sign"></p>
+    </article>
+    <button class="next" data-go="photos">كمّلي <span>&#8592;</span></button>
+  </section>
+
+  <!-- 4. الصور -->
+  <section class="scene" id="scene-photos">
+    <div class="strip-head"><span class="script">our moments</span></div>
+    <div class="strip" id="strip"></div>
+    <p class="tap dim" id="strip-hint">اسحبي &#8592;</p>
+    <button class="next" data-go="music">كمّلي <span>&#8592;</span></button>
+  </section>
+
+  <!-- 5. الموسيقى -->
+  <section class="scene" id="scene-music">
+    <div class="vinyl" id="vinyl"><img id="cover" alt=""></div>
+    <p class="track" id="music-title"></p>
+    <p class="by" id="music-sub"></p>
+    <div class="player">
+      <button class="play" id="play" aria-label="play">&#9654;</button>
+      <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+      <span class="time" id="time">0:00</span>
+    </div>
+    <button class="next" data-go="closing">كمّلي <span>&#8592;</span></button>
+  </section>
+
+  <!-- 6. الختام -->
+  <section class="scene" id="scene-closing">
+    <div class="art" id="art"></div>
+    <p class="last" id="closing-line"></p>
+    <p class="year script">2027</p>
+    <button class="again" id="again">من الأول &#8635;</button>
+    <p class="made">made by hand, for you</p>
+  </section>
+
+  <nav class="dots" id="dots" aria-hidden="true"></nav>
+  <audio id="audio" loop preload="auto"></audio>
+</main>
+
+<button id="edit-fab" class="edit-fab" hidden>تعديل</button>
+<div id="editor" class="editor" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
