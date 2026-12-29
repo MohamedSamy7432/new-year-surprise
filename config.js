@@ -40,7 +40,7 @@ window.CONFIG = {
   ],
 
   /* 6) الأغنية: حط ملف mp3 في نفس الفولدر واكتب اسمه هنا */
-  song: "song.mp3",
+  song: "song.mp3?v=2",
   songTitle: "لحن ليكي",
   songBy: "مني ليك",
 
